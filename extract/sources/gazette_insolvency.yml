@@ -9,6 +9,6 @@ sink: local
 
 # Vetting metadata (documentation only, not read by the DAG factory)
 cadence_note: "newest UK insolvency notices; poll at most every 15-60 minutes"
-rate_limit: "public notice feed; an explicit Accept header currently returns HTTP 500 (client omits it)"
+rate_limit: "public notice feed; an explicit Accept header currently returns HTTP 500 (client omits it); the CDN edge intermittently rejects requests with HTTP 403 (client retries transient 403/429/5xx and connection errors)"
 licence: "notice-specific reuse rights"
 attribution_required: true
