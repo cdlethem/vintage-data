@@ -1,0 +1,16 @@
+name: docker_hub
+script: fetch_docker_hub.py
+args: ["--timeout", "30"]
+schedule: "18 4 * * *"  # UTC; daily at 04:18, staggered
+enabled: true
+retries: 1
+timeout_minutes: 5
+sink: local
+
+# Vetting metadata (documentation only, not read by the DAG factory)
+cadence_note: "pull counts grow continuously and tags land daily; a daily snapshot gives a clean per-image popularity/freshness time series"
+rate_limit: "unpublished; one request per image in a fixed 22-image basket, 0.25 s apart, once a day"
+licence: "public Docker Hub registry metadata; governed by Docker's Terms of Service — public endpoints only, no credentials, no private content"
+attribution: "Docker Hub, https://hub.docker.com/"
+attribution_required: true
+basket_note: "verified live 2026-11-28: all 22 basket images resolve via /v2/repositories/{ns}/{name}/; pull counts in the billions and rising daily; see extract/scripts/fetch_docker_hub.py"
