@@ -1,0 +1,15 @@
+name: bitcoin_blocks
+script: fetch_bitcoin_blocks.py
+args: ["--timeout", "30"]
+schedule: "2-52/10 * * * *"  # UTC
+enabled: true
+retries: 2
+timeout_minutes: 5
+sink: local
+
+# Vetting metadata (documentation only, not read by the DAG factory)
+cadence_note: "a new block lands roughly every ten minutes; the rolling ten-block window plus the height watermark keeps a ten-minute poll gap-free under normal operation"
+rate_limit: "two bounded requests per run (/api/blocks and /api/fee-estimates), 288/day; the public API enforces its limit with 429s and this volume is far below any published cap"
+licence: "public Bitcoin on-chain data — on-chain facts carry no redistribution restriction; served by the keyless mempool.space public API (mempool project is open source, AGPL-3.0)"
+attribution: "Bitcoin blockchain via mempool.space, https://mempool.space/"
+attribution_required: true
