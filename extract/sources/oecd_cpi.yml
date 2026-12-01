@@ -1,0 +1,24 @@
+name: oecd_cpi
+script: fetch_oecd_cpi.py
+# One bounded OECD SDMX-JSON data request covering the current UTC month plus
+# the five months before it; the extractor rejects windows over 24 months.
+args:
+  - "--timeout"
+  - "60"
+schedule: "37 9 12 * *"  # UTC; monthly, after national CPI releases land in the OECD
+enabled: false
+retries: 1
+timeout_minutes: 10
+sink: local
+
+# Monthly CPI growth rates are a monthly snapshot, not an activity signal.
+cadence:
+  auto: false
+
+# Vetting metadata (documentation only, not read by the DAG factory)
+cadence_note: "one bounded seven-month OECD CPI request per monthly run; data changes monthly"
+rate_limit: "no published hard limit; one SDMX data request per monthly run, seven-month window, all ~57 areas"
+licence: "OECD Open-by-Default policy (CC BY 4.0); individual datasets may carry additional terms"
+attribution: "OECD, Consumer price indices (CPIs, HICPs) COICOP 1999, https://data-explorer.oecd.org/"
+attribution_required: true
+activation_note: "keep paused until independent review, authorized live-source smoke, deployed DAG discovery, cadence and activation controls are recorded"
