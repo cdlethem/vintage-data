@@ -1,0 +1,15 @@
+name: ecdc_ili_surveillance
+script: fetch_ecdc_ili_surveillance.py
+args: ["--timeout", "60"]
+schedule: "28 6 * * *"  # UTC; staggered daily, data commits weekly (typically Friday ~13:00 UTC)
+enabled: true
+retries: 1
+timeout_minutes: 10
+sink: local
+
+# Vetting metadata (documentation only, not read by the DAG factory)
+cadence_note: "complete weekly ILI/ARI consultation-rate snapshot from ECDC ERVISS; the upstream GitHub repo commits once per week (verified 2026-12-02: 2026-10-30, 11-06, 11-13, 11-20, 11-27, latest week 2026-W47), so a daily poll lands new weeks and retrospective revisions within a day"
+rate_limit: "one bounded 2.6 MB CSV fetch per run from raw.githubusercontent.com; no published rate limit and daily polling is far below any reasonable ceiling"
+licence: "EUPL-1.2 (European Union Public Licence v1.2) per repository LICENSE.txt; data subject to retrospective revision"
+attribution: "European Centre for Disease Prevention and Control (ECDC), ERVISS, https://erviss.org/ and https://github.com/EU-ECDC/Respiratory_viruses_weekly_data"
+attribution_required: true
